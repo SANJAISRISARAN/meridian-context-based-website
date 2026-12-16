@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
+
+:root {
+  --paper: #F2F4F6;
+  --surface: #FFFFFF;
+  --ink: #16202A;
+  --muted: #5B6875;
+  --rule: #D5DBE1;
+  --navy: #0F2237;
+  --steel: #1D4E89;
+  --brass: #B07D1E;
+  --brass-soft: #F3E2B3;
+  --ok: #2E7D5B;
+}
+
+.stApp { font-family: 'IBM Plex Sans', system-ui, sans-serif; color: var(--ink); }
+.block-container { padding-top: 1.4rem; padding-bottom: 6rem; max-width: 1480px; }
+#MainMenu, footer { visibility: hidden; }
+header[data-testid="stHeader"] { background: transparent; }
+
+/* ---- application header ---- */
+.mer-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem;
+  padding-bottom: 0.9rem; border-bottom: 1px solid var(--rule); margin-bottom: 0.9rem; flex-wrap: wrap; }
+.mer-title { font-size: 1.65rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+.mer-sub { color: var(--muted); font-size: 0.92rem; margin-top: 0.3rem; }
+.mer-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 999px; padding: 0.28rem 0.75rem; font-size: 0.82rem; color: var(--ink); white-space: nowrap; }
+.chip i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #9AA6B2; display: inline-block; }
+.chip.ok i { background: var(--ok); }
+.chip b { font-weight: 600; }
+
+/* ---- sidebar ---- */
+.side-brand { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.005em; margin-bottom: 0.1rem; }
+.side-note { font-size: 0.82rem; opacity: 0.72; margin-bottom: 0.6rem; }
+.side-h { font-size: 0.86rem; font-weight: 600; margin: 1.1rem 0 0.35rem 0; padding-bottom: 0.3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.14); }
+
+/* ---- conversation ---- */
+[data-testid="stChatMessage"] { background: transparent; padding: 0.55rem 0; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stMarkdownContainer"] p,
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stMarkdownContainer"] li {
+  font-family: 'Source Serif 4', Georgia, serif; font-size: 1.06rem; line-height: 1.68; max-width: 74ch; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stMarkdownContainer"] p {
+  font-weight: 500; }
+
+/* ---- evidence panel ---- */
+.ev-panel-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.1rem; }
+.ev-panel-sub { font-size: 0.83rem; color: var(--muted); margin-bottom: 0.7rem; }
+.ev { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--rule); border-radius: 4px;
+  padding: 0.7rem 0.85rem 0.6rem; margin-bottom: 0.7rem; }
+.ev.cited { border-left-color: var(--brass); }
+.ev-head { display: flex; align-items: center; gap: 0.55rem; }
+.ev-n { background: var(--navy); color: #fff; font-size: 0.74rem; font-weight: 600; min-width: 1.35rem; height: 1.35rem;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 3px; }
+.ev-src { font-weight: 600; font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.ev-tag { font-size: 0.74rem; color: var(--brass); font-weight: 600; border: 1px solid var(--brass); border-radius: 3px; padding: 0 0.35rem; }
+.ev-section { font-size: 0.8rem; color: var(--muted); margin: 0.3rem 0 0 1.9rem; }
+.ev-bar { height: 3px; background: #E3E8EC; margin: 0.55rem 0 0.55rem 0; border-radius: 2px; overflow: hidden; }
+.ev-bar span { display: block; height: 100%; background: var(--steel); }
+.ev-text { font-size: 0.88rem; line-height: 1.55; max-height: 11.5rem; overflow-y: auto; color: #26323E; }
+.ev-text mark { background: var(--brass-soft); color: inherit; padding: 0 2px; border-radius: 2px; }
+.ev-foot { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; font-size: 0.78rem; color: var(--muted); }
+.ev-foot b { color: var(--ink); font-weight: 600; }
+.ev-empty { border: 1px dashed var(--rule); border-radius: 4px; padding: 1.1rem 1rem; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+
+/* ---- onboarding ---- */
+.step { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+.step:last-child { border-bottom: none; }
+.step-state { font-size: 0.78rem; font-weight: 600; min-width: 4.6rem; padding-top: 0.12rem; color: var(--muted); }
+.step.done .step-state { color: var(--ok); }
+.step-title { font-weight: 600; font-size: 0.95rem; }
+.step-text { color: var(--muted); font-size: 0.87rem; }
+
+/* ---- general controls ---- */
+[data-testid="stMetricValue"] { font-weight: 600; }
+[data-testid="stMetric"] { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 0.7rem 0.9rem; }
+.stButton > button { border-radius: 4px; font-weight: 500; }
+:focus-visible { outline: 2px solid var(--steel) !important; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
